@@ -22,14 +22,14 @@ namespace DBapplication
 
         private void CarouselsForm_Load(object sender, EventArgs e)
         {
-            FlightUi.FillCombo(cmbHall, controllerObj.GetHallsForCarousels(), "HallDisplay", "HallID");
+            FlightUi.FillCombo(controllerObj, cmbHall, controllerObj.GetHallsForCarousels(), "HallDisplay", "HallID");
             LoadCarousels();
         }
 
         private void LoadCarousels()
         {
             DataTable dt = controllerObj.GetCarousels();
-            FlightUi.ShowTable(dgvCarousels, dt, "CarouselID");
+            FlightUi.ShowTable(controllerObj, dgvCarousels, dt, "CarouselID");
             // Suggest the next free carousel number
             if (dt != null && dt.Rows.Count > 0)
             {

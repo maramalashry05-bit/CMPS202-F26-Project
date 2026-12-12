@@ -22,13 +22,13 @@ namespace DBapplication
 
         private void GatesForm_Load(object sender, EventArgs e)
         {
-            FlightUi.FillCombo(cmbHall, controllerObj.GetHallsForGates(), "HallDisplay", "HallID");
+            FlightUi.FillCombo(controllerObj, cmbHall, controllerObj.GetHallsForGates(), "HallDisplay", "HallID");
             LoadGates();
         }
 
         private void LoadGates()
         {
-            FlightUi.ShowTable(dgvGates, controllerObj.GetGates(), "GateID");
+            FlightUi.ShowTable(controllerObj, dgvGates, controllerObj.GetGates(), "GateID");
         }
 
         private void btnAdd_Click(object sender, EventArgs e)

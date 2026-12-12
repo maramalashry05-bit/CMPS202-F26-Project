@@ -33,6 +33,7 @@ namespace DBapplication
             if (accounts != null && cmbFilterRole.SelectedIndex > 0)
                 accounts.DefaultView.RowFilter = "Role = '" + cmbFilterRole.SelectedItem + "'";
             dgvAccounts.DataSource = accounts == null ? null : accounts.DefaultView;
+            FlightUi.ReportLoadError(controllerObj, accounts);
             if (selectUsername != null)
                 FlightUi.SelectRow(dgvAccounts, "Username", selectUsername);
         }

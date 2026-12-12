@@ -36,7 +36,7 @@ namespace DBapplication
 
         private void LoadFlights(int selectInstanceID)
         {
-            FlightUi.ShowTable(dgvFlights,
+            FlightUi.ShowTable(controllerObj, dgvFlights,
                 controllerObj.GetFlightInstances(dtpDate.Value, dtpDate.Value, cmbDirection.SelectedItem.ToString(), null),
                 "InstanceID", "IsDeparture", "AirlineCode");
             if (selectInstanceID != 0)
@@ -45,7 +45,7 @@ namespace DBapplication
 
         private void LoadGates(int selectGateID)
         {
-            FlightUi.ShowTable(dgvGates, controllerObj.GetGatesWithNextFlight(), "GateID");
+            FlightUi.ShowTable(controllerObj, dgvGates, controllerObj.GetGatesWithNextFlight(), "GateID");
             if (selectGateID != 0)
                 FlightUi.SelectRow(dgvGates, "GateID", selectGateID);
         }

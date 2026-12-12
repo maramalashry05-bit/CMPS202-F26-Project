@@ -36,7 +36,7 @@ namespace DBapplication
         private void LoadFlights()
         {
             loading = true;
-            FlightUi.ShowTable(dgvFlights,
+            FlightUi.ShowTable(controllerObj, dgvFlights,
                 controllerObj.GetFlightInstances(dtpFrom.Value, dtpTo.Value, cmbDirection.SelectedItem.ToString(), null),
                 "InstanceID", "IsDeparture", "AirlineCode");
             if (currentID != 0)
@@ -95,13 +95,13 @@ namespace DBapplication
                 return;
             DataRow flight = details.Rows[0];
 
-            FlightUi.FillCombo(cmbAircraft, controllerObj.GetActiveAircraftOfAirline(row["AirlineCode"].ToString()),
+            FlightUi.FillCombo(controllerObj, cmbAircraft, controllerObj.GetActiveAircraftOfAirline(row["AirlineCode"].ToString()),
                                "AircraftDisplay", "RegistrationNo");
             cmbAircraft.SelectedValue = flight["RegistrationNo"].ToString();
 
             if (isDeparture)
             {
-                FlightUi.FillCombo(cmbGate, controllerObj.GetFreeGatesForFlight(currentID), "GateDisplay", "GateID");
+                FlightUi.FillCombo(controllerObj, cmbGate, controllerObj.GetFreeGatesForFlight(currentID), "GateDisplay", "GateID");
                 if (flight["GateID"] != DBNull.Value)
                     cmbGate.SelectedValue = Convert.ToInt32(flight["GateID"]);
             }

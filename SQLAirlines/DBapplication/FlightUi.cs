@@ -34,6 +34,38 @@ namespace DBapplication
             combo.DataSource = dt.Copy();
         }
 
+        // Same as above, and tells the user if the list could not be loaded
+        // (an empty result with no error, like a flight with no crew, stays silent).
+        public static void ShowTable(Controller controller, DataGridView grid, DataTable dt, params string[] hiddenColumns)
+        {
+            ShowTable(grid, dt, hiddenColumns);
+            ReportLoadError(controller, dt);
+        }
+
+        public static void FillCombo(Controller controller, ComboBox combo, DataTable dt, string displayColumn, string valueColumn)
+        {
+            FillCombo(combo, dt, displayColumn, valueColumn);
+            ReportLoadError(controller, dt);
+        }
+
+        static string lastLoadError = "";
+        static DateTime lastLoadErrorAt = DateTime.MinValue;
+
+        // Shows one message when a query that fills a list failed. The same error from the
+        // other lists on the same screen, a moment later, is not shown again.
+        public static void ReportLoadError(Controller controller, DataTable dt)
+        {
+            if (dt != null || controller.LastError == "")
+                return;
+            if (controller.LastError == lastLoadError && (DateTime.Now - lastLoadErrorAt).TotalSeconds < 3)
+                return;
+            lastLoadError = controller.LastError;
+            lastLoadErrorAt = DateTime.Now;
+            MessageBox.Show("The list could not be loaded from the database:\n" + controller.LastError
+                            + "\n\nCheck that SQL Server is running, then try again.", "SQL Airlines",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
         // The data row behind the grid's current row, or null.
         public static DataRow SelectedRow(DataGridView grid)
         {

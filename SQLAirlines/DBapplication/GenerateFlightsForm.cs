@@ -27,7 +27,7 @@ namespace DBapplication
             dtpTo.Value = DateTime.Today.AddDays(13);
 
             loading = true;
-            FlightUi.FillCombo(cmbFlight, controllerObj.GetScheduleList(), "FlightDisplay", "FlightNumber");
+            FlightUi.FillCombo(controllerObj, cmbFlight, controllerObj.GetScheduleList(), "FlightDisplay", "FlightNumber");
             loading = false;
             ShowSelectedFlight();
         }
@@ -48,7 +48,7 @@ namespace DBapplication
                 return;
             }
             lblDaysValue.Text = schedule["DaysText"].ToString() == "" ? "no days set" : schedule["DaysText"].ToString();
-            FlightUi.FillCombo(cmbAircraft, controllerObj.GetActiveAircraftOfAirline(schedule["AirlineCode"].ToString()),
+            FlightUi.FillCombo(controllerObj, cmbAircraft, controllerObj.GetActiveAircraftOfAirline(schedule["AirlineCode"].ToString()),
                                "AircraftDisplay", "RegistrationNo");
             ShowExistingFlights();
         }
@@ -58,7 +58,7 @@ namespace DBapplication
             DataRowView schedule = SelectedSchedule();
             if (schedule == null)
                 return;
-            FlightUi.ShowTable(dgvFlights,
+            FlightUi.ShowTable(controllerObj, dgvFlights,
                 controllerObj.GetFlightInstances(dtpFrom.Value, dtpTo.Value, "All", schedule["FlightNumber"].ToString()),
                 "InstanceID", "IsDeparture", "AirlineCode");
         }

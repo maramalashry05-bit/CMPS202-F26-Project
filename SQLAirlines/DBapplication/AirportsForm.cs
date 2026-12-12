@@ -27,7 +27,7 @@ namespace DBapplication
 
         private void LoadAirports()
         {
-            FlightUi.ShowTable(dgvAirports, controllerObj.GetAirports(), "AirportDisplay");
+            FlightUi.ShowTable(controllerObj, dgvAirports, controllerObj.GetAirports(), "AirportDisplay");
             if (dgvAirports.Columns.Contains("AirportCode"))
             {
                 dgvAirports.Columns["AirportCode"].HeaderText = "Code";

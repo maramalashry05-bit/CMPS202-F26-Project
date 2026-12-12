@@ -30,14 +30,14 @@ namespace DBapplication
             dtpDate.Value = DateTime.Today;
             cmbDutyRole.Items.AddRange(new object[] { "Captain", "First Officer", "Purser", "Cabin Crew",
                                                       "Gate Agent", "Ramp Agent", "Check-in Agent", "Baggage Handler" });
-            FlightUi.FillCombo(cmbEmployee, controllerObj.GetStaffForDuties(), "EmployeeDisplay", "EmployeeID");
+            FlightUi.FillCombo(controllerObj, cmbEmployee, controllerObj.GetStaffForDuties(), "EmployeeDisplay", "EmployeeID");
             LoadFlights();
         }
 
         private void LoadFlights()
         {
             loading = true;
-            FlightUi.ShowTable(dgvFlights, controllerObj.GetFlightInstances(dtpDate.Value, dtpDate.Value, "All", null),
+            FlightUi.ShowTable(controllerObj, dgvFlights, controllerObj.GetFlightInstances(dtpDate.Value, dtpDate.Value, "All", null),
                                "InstanceID", "IsDeparture", "AirlineCode");
             loading = false;
             ShowCrew();
@@ -67,7 +67,7 @@ namespace DBapplication
 
             currentID = Convert.ToInt32(row["InstanceID"]);
             lblCrewTitle.Text = "Staff on " + row["Flight"] + " (" + row["Route"] + ", " + row["Date"] + ")";
-            FlightUi.ShowTable(dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
+            FlightUi.ShowTable(controllerObj, dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
 
             // Suggest a shift: 90 minutes before departure until 30 minutes after arrival
             DataTable details = controllerObj.GetFlightDetails(currentID);
@@ -107,7 +107,7 @@ namespace DBapplication
             int result = controllerObj.AssignDuty(Convert.ToInt32(cmbEmployee.SelectedValue), currentID, duty,
                                                   dtpStart.Value, dtpEnd.Value);
             if (result > 0)
-                FlightUi.ShowTable(dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
+                FlightUi.ShowTable(controllerObj, dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
             else
                 FlightUi.ShowError(controllerObj, "Assigning the duty");
         }
@@ -125,7 +125,7 @@ namespace DBapplication
 
             int result = controllerObj.RemoveDuty(Convert.ToInt32(row["EmployeeID"]), currentID);
             if (result > 0)
-                FlightUi.ShowTable(dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
+                FlightUi.ShowTable(controllerObj, dgvCrew, controllerObj.GetCrewOfFlight(currentID), "EmployeeID");
             else
                 FlightUi.ShowError(controllerObj, "Removing the duty");
         }

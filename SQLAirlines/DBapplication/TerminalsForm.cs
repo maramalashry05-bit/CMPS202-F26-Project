@@ -27,7 +27,7 @@ namespace DBapplication
 
         private void LoadTerminals(int selectID)
         {
-            FlightUi.ShowTable(dgvTerminals, controllerObj.GetTerminals(), "TerminalID");
+            FlightUi.ShowTable(controllerObj, dgvTerminals, controllerObj.GetTerminals(), "TerminalID");
             if (dgvTerminals.Columns.Contains("TerminalName"))
             {
                 dgvTerminals.Columns["TerminalName"].HeaderText = "Terminal";

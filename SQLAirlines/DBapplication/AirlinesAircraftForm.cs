@@ -33,8 +33,8 @@ namespace DBapplication
         {
             loading = true;
             DataTable dt = controllerObj.GetAirlines();
-            FlightUi.ShowTable(dgvAirlines, dt, "AirlineDisplay");
-            FlightUi.FillCombo(cmbAircraftAirline, dt, "AirlineDisplay", "Code");
+            FlightUi.ShowTable(controllerObj, dgvAirlines, dt, "AirlineDisplay");
+            FlightUi.FillCombo(controllerObj, cmbAircraftAirline, dt, "AirlineDisplay", "Code");
 
             // The filter list starts with "All airlines"
             DataTable filter = new DataTable();
@@ -45,7 +45,7 @@ namespace DBapplication
                 foreach (DataRow row in dt.Rows)
                     filter.Rows.Add(row["Code"], row["AirlineDisplay"]);
             string keep = cmbFilterAirline.SelectedValue as string;
-            FlightUi.FillCombo(cmbFilterAirline, filter, "AirlineDisplay", "Code");
+            FlightUi.FillCombo(controllerObj, cmbFilterAirline, filter, "AirlineDisplay", "Code");
             if (keep != null)
                 cmbFilterAirline.SelectedValue = keep;
             loading = false;
@@ -56,7 +56,7 @@ namespace DBapplication
             string airline = cmbFilterAirline.SelectedValue as string;
             if (airline == "")
                 airline = null;
-            FlightUi.ShowTable(dgvAircraft, controllerObj.GetAircraft(airline));
+            FlightUi.ShowTable(controllerObj, dgvAircraft, controllerObj.GetAircraft(airline));
         }
 
         private void cmbFilterAirline_SelectedIndexChanged(object sender, EventArgs e)

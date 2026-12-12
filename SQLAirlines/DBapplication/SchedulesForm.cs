@@ -27,10 +27,10 @@ namespace DBapplication
         {
             loading = true;
             clbDays.Items.AddRange(Controller.DayNames);
-            FlightUi.FillCombo(cmbAirline, controllerObj.GetAirlines(), "AirlineDisplay", "Code");
+            FlightUi.FillCombo(controllerObj, cmbAirline, controllerObj.GetAirlines(), "AirlineDisplay", "Code");
             DataTable airports = controllerObj.GetAirports();   // Member A's method
-            FlightUi.FillCombo(cmbOrigin, airports, "AirportDisplay", "AirportCode");
-            FlightUi.FillCombo(cmbDestination, airports, "AirportDisplay", "AirportCode");
+            FlightUi.FillCombo(controllerObj, cmbOrigin, airports, "AirportDisplay", "AirportCode");
+            FlightUi.FillCombo(controllerObj, cmbDestination, airports, "AirportDisplay", "AirportCode");
             loading = false;
 
             LoadSchedules();
@@ -40,7 +40,7 @@ namespace DBapplication
         private void LoadSchedules()
         {
             loading = true;
-            FlightUi.ShowTable(dgvSchedules, controllerObj.GetSchedules(),
+            FlightUi.ShowTable(controllerObj, dgvSchedules, controllerObj.GetSchedules(),
                                "AirlineCode", "OriginCode", "DestinationCode",
                                "ScheduledDepartureTime", "ScheduledArrivalTime");
             dgvSchedules.ClearSelection();

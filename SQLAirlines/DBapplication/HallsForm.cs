@@ -24,13 +24,13 @@ namespace DBapplication
         {
             cmbType.Items.AddRange(new object[] { "Departure", "Arrival", "Mixed" });
             cmbType.SelectedIndex = 0;
-            FlightUi.FillCombo(cmbTerminal, controllerObj.GetTerminals(), "TerminalName", "TerminalID");
+            FlightUi.FillCombo(controllerObj, cmbTerminal, controllerObj.GetTerminals(), "TerminalName", "TerminalID");
             LoadHalls();
         }
 
         private void LoadHalls()
         {
-            FlightUi.ShowTable(dgvHalls, controllerObj.GetHalls(), "HallID", "HallDisplay");
+            FlightUi.ShowTable(controllerObj, dgvHalls, controllerObj.GetHalls(), "HallID", "HallDisplay");
             if (dgvHalls.Columns.Contains("HallName"))
             {
                 dgvHalls.Columns["HallName"].HeaderText = "Hall";
