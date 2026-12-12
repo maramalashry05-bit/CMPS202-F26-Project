@@ -37,9 +37,14 @@ namespace DBapplication
         // The data row behind the grid's current row, or null.
         public static DataRow SelectedRow(DataGridView grid)
         {
-            if (grid.CurrentRow == null)
+            // Before the form is on screen the grid may have rows but no current row yet:
+            // then the first row counts as selected, which is the row the user sees highlighted.
+            DataGridViewRow current = grid.CurrentRow;
+            if (current == null && grid.Rows.Count > 0)
+                current = grid.Rows[0];
+            if (current == null)
                 return null;
-            DataRowView view = grid.CurrentRow.DataBoundItem as DataRowView;
+            DataRowView view = current.DataBoundItem as DataRowView;
             if (view == null)
                 return null;
             return view.Row;
