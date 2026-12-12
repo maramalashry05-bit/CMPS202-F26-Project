@@ -284,6 +284,52 @@ namespace DBapplication
         }
 
         // =============================================================
+        // Edit a staff account (ER report: the admin can create, edit and deactivate staff accounts)
+        // =============================================================
+
+        // One row: Username, Role, EmployeeID, FirstName, LastName, JobTitle, Department, Salary, HireDate.
+        // null for a passenger account (those are edited by the passenger, not here).
+        public DataTable GetStaffAccount(string username)
+        {
+            string query = "SELECT u.Username, u.Role, e.EmployeeID, e.FirstName, e.LastName, "
+                         + "e.JobTitle, e.Department, e.Salary, e.HireDate "
+                         + "FROM UserAccount u JOIN Employee e ON e.EmployeeID = u.EmployeeID "
+                         + "WHERE u.Username = @Username;";
+
+            Dictionary<string, object> Parameters = new Dictionary<string, object>();
+            Parameters.Add("@Username", username);
+            return dbMan.ExecuteReader(query, Parameters);
+        }
+
+        // Updates the employee's details and the account's role in one transaction.
+        // The last active admin cannot lose the Admin role, so the system always keeps one admin.
+        public int UpdateStaffAccount(string username, string firstName, string lastName, string jobTitle,
+                                      string department, decimal salary, string role)
+        {
+            string query = "SET XACT_ABORT ON; "
+                         + "BEGIN TRANSACTION; "
+                         + "IF @Role <> 'Admin' AND EXISTS (SELECT 1 FROM UserAccount WHERE Username = @Username AND Role = 'Admin') "
+                         + "   AND NOT EXISTS (SELECT 1 FROM UserAccount WHERE Role = 'Admin' AND AccountStatus = 'Active' AND Username <> @Username) "
+                         + "    THROW 50020, 'This is the only active admin, so the role cannot change.', 1; "
+                         + "UPDATE e SET FirstName = @FirstName, LastName = @LastName, JobTitle = @JobTitle, "
+                         + "Department = @Department, Salary = @Salary "
+                         + "FROM Employee e JOIN UserAccount u ON u.EmployeeID = e.EmployeeID "
+                         + "WHERE u.Username = @Username; "
+                         + "UPDATE UserAccount SET Role = @Role WHERE Username = @Username AND EmployeeID IS NOT NULL; "
+                         + "COMMIT;";
+
+            Dictionary<string, object> Parameters = new Dictionary<string, object>();
+            Parameters.Add("@Username", username);
+            Parameters.Add("@FirstName", firstName);
+            Parameters.Add("@LastName", lastName);
+            Parameters.Add("@JobTitle", jobTitle);
+            Parameters.Add("@Department", department);
+            Parameters.Add("@Salary", salary);
+            Parameters.Add("@Role", role);
+            return dbMan.ExecuteNonQuery(query, Parameters);
+        }
+
+        // =============================================================
         // Member A detailed report (goes on Member D's reports screen)
         // =============================================================
 

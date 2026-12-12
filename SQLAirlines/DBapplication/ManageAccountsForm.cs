@@ -80,6 +80,29 @@ namespace DBapplication
             SetStatus("Active");
         }
 
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            DataRow row = FlightUi.SelectedRow(dgvAccounts);
+            if (row == null)
+            {
+                MessageBox.Show("Select an account in the list first.");
+                return;
+            }
+            if (row["Role"].ToString() == "Passenger")
+            {
+                MessageBox.Show("Passenger accounts are managed by the passengers themselves. Only staff accounts can be edited here.");
+                return;
+            }
+            string username = row["Username"].ToString();
+            EditStaffForm f = new EditStaffForm(username);
+            if (f.ShowDialog() == DialogResult.OK)
+            {
+                LoadAccounts(username);
+                if (username == Session.Username)
+                    MessageBox.Show("Your new name shows after you log in again.");
+            }
+        }
+
         private void ManageAccountsForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             controllerObj.TerminateConnection();

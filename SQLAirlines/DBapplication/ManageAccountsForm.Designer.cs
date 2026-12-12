@@ -33,6 +33,7 @@ namespace DBapplication
             this.dgvAccounts = new System.Windows.Forms.DataGridView();
             this.btnDeactivate = new System.Windows.Forms.Button();
             this.btnActivate = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
             this.lblHint = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAccounts)).BeginInit();
             this.SuspendLayout();
@@ -92,14 +93,24 @@ namespace DBapplication
             this.btnActivate.Text = "Activate selected";
             this.btnActivate.Click += new System.EventHandler(this.btnActivate_Click);
             // 
+            // btnEdit
+            // 
+            this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.Location = new System.Drawing.Point(432, 544);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(200, 40);
+            this.btnEdit.TabIndex = 6;
+            this.btnEdit.Text = "Edit selected";
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
+            // 
             // lblHint
             // 
-            this.lblHint.AutoSize = true;
             this.lblHint.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblHint.Location = new System.Drawing.Point(436, 554);
+            this.lblHint.Location = new System.Drawing.Point(646, 548);
             this.lblHint.Name = "lblHint";
-            this.lblHint.TabIndex = 6;
-            this.lblHint.Text = "A deactivated user cannot log in. You cannot deactivate yourself.";
+            this.lblHint.Size = new System.Drawing.Size(242, 44);
+            this.lblHint.TabIndex = 7;
+            this.lblHint.Text = "Deactivated users cannot log in. Only staff accounts can be edited.";
             // 
             // ManageAccountsForm
             // 
@@ -107,6 +118,7 @@ namespace DBapplication
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(900, 600);
             this.Controls.Add(this.lblHint);
+            this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnActivate);
             this.Controls.Add(this.btnDeactivate);
             this.Controls.Add(this.dgvAccounts);
@@ -133,6 +145,7 @@ namespace DBapplication
         private System.Windows.Forms.DataGridView dgvAccounts;
         private System.Windows.Forms.Button btnDeactivate;
         private System.Windows.Forms.Button btnActivate;
+        private System.Windows.Forms.Button btnEdit;
         private System.Windows.Forms.Label lblHint;
     }
 }

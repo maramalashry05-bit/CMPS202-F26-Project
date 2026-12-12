@@ -287,6 +287,45 @@ create Unique Index UX_Account_Employee ON UserAccount(EmployeeID) WHERE Employe
 GO
 
 -------------------------------------------------------------------
+-- Hall type rule (ER report): gates only in Departure or Mixed halls,
+-- carousels only in Arrival or Mixed halls. Checked here so it holds
+-- even for rows inserted outside the application.
+-------------------------------------------------------------------
+
+create Trigger TR_Gate_HallType ON Gate
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN Hall h ON h.HallID = i.HallID WHERE h.HallType = 'Arrival')
+        THROW 50010, 'A gate can only be placed in a Departure or Mixed hall.', 1;
+END
+GO
+
+create Trigger TR_Carousel_HallType ON BaggageCarousel
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN Hall h ON h.HallID = i.HallID WHERE h.HallType = 'Departure')
+        THROW 50011, 'A carousel can only be placed in an Arrival or Mixed hall.', 1;
+END
+GO
+
+-- A hall cannot change to a type that no longer fits the gates or carousels it already has
+create Trigger TR_Hall_TypeFitsContents ON Hall
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN Gate g ON g.HallID = i.HallID WHERE i.HallType = 'Arrival')
+        THROW 50012, 'This hall has gates, so it cannot become an Arrival hall.', 1;
+    IF EXISTS (SELECT 1 FROM inserted i JOIN BaggageCarousel c ON c.HallID = i.HallID WHERE i.HallType = 'Departure')
+        THROW 50013, 'This hall has baggage carousels, so it cannot become a Departure hall.', 1;
+END
+GO
+
+-------------------------------------------------------------------
 -- 5. Sample data (Member A's tables)
 -------------------------------------------------------------------
 
