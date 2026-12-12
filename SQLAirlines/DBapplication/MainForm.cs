@@ -52,11 +52,13 @@ namespace DBapplication
         // ---------- Accounts (Member A) ----------
         private void mnuManageAccounts_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            ManageAccountsForm f = new ManageAccountsForm();
+            f.ShowDialog();
         }
         private void mnuCreateStaff_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            CreateStaffForm f = new CreateStaffForm();
+            f.ShowDialog();
         }
         // ---------- Airport setup (Member A) ----------
         private void mnuTerminals_Click(object sender, EventArgs e)

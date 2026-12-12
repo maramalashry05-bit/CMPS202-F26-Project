@@ -103,6 +103,18 @@
     </Compile>
     <Compile Include="Controller_Flights.cs" />
     <Compile Include="FlightUi.cs" />
+    <Compile Include="CreateStaffForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateStaffForm.Designer.cs">
+      <DependentUpon>CreateStaffForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManageAccountsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManageAccountsForm.Designer.cs">
+      <DependentUpon>ManageAccountsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controller.cs" />
     <Compile Include="Controller_Accounts.cs" />
     <Compile Include="DBManager.cs" />
