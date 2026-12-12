@@ -71,7 +71,11 @@ namespace DBapplication
 
         public static void ShowError(Controller controller, string what)
         {
-            MessageBox.Show(what + " failed:\n" + controller.LastError, "SQL Airlines",
+            string message = controller.LastError;
+            // SQL Server's own wording for a duplicate key is hard to read
+            if (message.Contains("UNIQUE KEY") || message.Contains("PRIMARY KEY") || message.Contains("duplicate key"))
+                message = "One with this name, code or number already exists.";
+            MessageBox.Show(what + " failed:\n" + message, "SQL Airlines",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 

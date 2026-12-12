@@ -63,23 +63,28 @@ namespace DBapplication
         // ---------- Airport setup (Member A) ----------
         private void mnuTerminals_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            TerminalsForm f = new TerminalsForm();
+            f.ShowDialog();
         }
         private void mnuHalls_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            HallsForm f = new HallsForm();
+            f.ShowDialog();
         }
         private void mnuGates_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            GatesForm f = new GatesForm();
+            f.ShowDialog();
         }
         private void mnuCarousels_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            CarouselsForm f = new CarouselsForm();
+            f.ShowDialog();
         }
         private void mnuAirports_Click(object sender, EventArgs e)
         {
-            NotReady("Member A");
+            AirportsForm f = new AirportsForm();
+            f.ShowDialog();
         }
         // ---------- Reports (Member D) ----------
         private void mnuOpenReports_Click(object sender, EventArgs e)

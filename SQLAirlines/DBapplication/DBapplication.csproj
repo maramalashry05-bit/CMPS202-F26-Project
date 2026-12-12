@@ -115,6 +115,36 @@
     <Compile Include="ManageAccountsForm.Designer.cs">
       <DependentUpon>ManageAccountsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="TerminalsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TerminalsForm.Designer.cs">
+      <DependentUpon>TerminalsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HallsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HallsForm.Designer.cs">
+      <DependentUpon>HallsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GatesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GatesForm.Designer.cs">
+      <DependentUpon>GatesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CarouselsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CarouselsForm.Designer.cs">
+      <DependentUpon>CarouselsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AirportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AirportsForm.Designer.cs">
+      <DependentUpon>AirportsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controller.cs" />
     <Compile Include="Controller_Accounts.cs" />
     <Compile Include="DBManager.cs" />
