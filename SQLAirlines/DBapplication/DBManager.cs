@@ -11,7 +11,7 @@ namespace DBapplication
     public class DBManager
     {
         // Change only "Data Source" if your SQL Server name is different (e.g. .\SQLEXPRESS)
-        static string DB_Connection_String = @"Data Source=.;Initial Catalog=SQLAirlines;Integrated Security=True;TrustServerCertificate=True";
+        static string DB_Connection_String = @"Data Source=.MAROMA;Initial Catalog=SQLAirlines;Integrated Security=True;TrustServerCertificate=True";
         SqlConnection myConnection;
 
         // The last error message, so a form can show it in a MessageBox
