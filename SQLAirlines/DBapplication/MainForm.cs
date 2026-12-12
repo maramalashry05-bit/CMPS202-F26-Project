@@ -155,12 +155,14 @@ namespace DBapplication
         // ---------- Flights (Member C) ----------
         private void mnuSearchBook_Click(object sender, EventArgs e)
         {
-            NotReady("Member C");
+            SearchFlightsForm f = new SearchFlightsForm();
+            f.ShowDialog();
         }
         // ---------- My bookings (Member C) ----------
         private void mnuMyBookings_Click(object sender, EventArgs e)
         {
-            NotReady("Member C");
+            MyBookingsForm f = new MyBookingsForm();
+            f.ShowDialog();
         }
 
         // ---------- My account (everyone) ----------
