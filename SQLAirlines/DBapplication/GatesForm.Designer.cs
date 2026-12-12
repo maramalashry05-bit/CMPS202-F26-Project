@@ -123,7 +123,7 @@ namespace DBapplication
             this.lblHint.Location = new System.Drawing.Point(330, 119);
             this.lblHint.Name = "lblHint";
             this.lblHint.TabIndex = 6;
-            this.lblHint.Text = "Only Departure and Mixed halls are listed. Gate status is set by Flight Operations.";
+            this.lblHint.Text = "Only Departure and Mixed halls are listed.";
             // 
             // GatesForm
             // 
