@@ -119,6 +119,12 @@ namespace DBapplication
 
         private SqlCommand BuildCommand(string query, Dictionary<string, object> parameters)
         {
+            // A timeout or network error can leave the connection closed or broken: open it again
+            if (myConnection.State != ConnectionState.Open)
+            {
+                myConnection.Close();
+                myConnection.Open();
+            }
             SqlCommand myCommand = new SqlCommand(query, myConnection);
             if (parameters != null)
             {
