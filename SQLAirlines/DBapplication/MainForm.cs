@@ -36,7 +36,13 @@ namespace DBapplication
             mnuAccounts.Visible = admin;
             mnuAirportSetup.Visible = admin;
             mnuReports.Visible = admin;
-            mnuFlights.Visible = flightOps;
+            // Admins register airlines and aircraft (ER report); the other flight screens are for Flight Ops
+            mnuFlights.Visible = flightOps || admin;
+            mnuSchedules.Visible = flightOps;
+            mnuGenerateFlights.Visible = flightOps;
+            mnuAssignAircraftGate.Visible = flightOps;
+            mnuFlightStatus.Visible = flightOps;
+            mnuAssignCrew.Visible = flightOps;
             mnuDuties.Visible = groundStaff;
             mnuBaggage.Visible = groundStaff;
             mnuParking.Visible = groundStaff;
