@@ -20,6 +20,8 @@ namespace DBapplication
         {
             InitializeComponent();
             controllerObj = new Controller();
+            // The grid has no current row until the form is visible, so show the first flight then
+            this.Shown += (s, e) => ShowSelected();
         }
 
         private void AssignAircraftGateForm_Load(object sender, EventArgs e)
