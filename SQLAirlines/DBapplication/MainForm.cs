@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace DBapplication
+{
+    // Main window after login. The menu shows only what the user's role may do.
+    //
+    // Members B, C and D: when your screen is ready, replace NotReady(...) in your
+    // menu item with, for example:
+    //     ScheduleForm f = new ScheduleForm();
+    //     f.ShowDialog();
+    public partial class MainForm : Form
+    {
+        public MainForm()
+        {
+            InitializeComponent();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            this.Text = "SQL Airlines - " + Session.FullName + " (" + Session.Role + ")";
+            lblWelcome.Text = "Welcome, " + Session.FullName;
+
+            // Show only the menus of this role ("My account" is for everyone)
+            bool admin = Session.Role == "Admin";
+            bool flightOps = Session.Role == "FlightOpsManager";
+            bool groundStaff = Session.Role == "GroundStaff";
+            bool passenger = Session.Role == "Passenger";
+
+            mnuAccounts.Visible = admin;
+            mnuAirportSetup.Visible = admin;
+            mnuReports.Visible = admin;
+            mnuFlights.Visible = flightOps;
+            mnuDuties.Visible = groundStaff;
+            mnuBaggage.Visible = groundStaff;
+            mnuParking.Visible = groundStaff;
+            mnuPassengerFlights.Visible = passenger;
+            mnuBookings.Visible = passenger;
+        }
+
+        private void NotReady(string owner)
+        {
+            MessageBox.Show("This screen is not ready yet (" + owner + ").");
+        }
+
+        // ---------- Accounts (Member A) ----------
+        private void mnuManageAccounts_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        private void mnuCreateStaff_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        // ---------- Airport setup (Member A) ----------
+        private void mnuTerminals_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        private void mnuHalls_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        private void mnuGates_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        private void mnuCarousels_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        private void mnuAirports_Click(object sender, EventArgs e)
+        {
+            NotReady("Member A");
+        }
+        // ---------- Reports (Member D) ----------
+        private void mnuOpenReports_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        // ---------- Flights (Member B) ----------
+        private void mnuAirlinesAircraft_Click(object sender, EventArgs e)
+        {
+            AirlinesAircraftForm f = new AirlinesAircraftForm();
+            f.ShowDialog();
+        }
+        private void mnuSchedules_Click(object sender, EventArgs e)
+        {
+            SchedulesForm f = new SchedulesForm();
+            f.ShowDialog();
+        }
+        private void mnuGenerateFlights_Click(object sender, EventArgs e)
+        {
+            GenerateFlightsForm f = new GenerateFlightsForm();
+            f.ShowDialog();
+        }
+        private void mnuAssignAircraftGate_Click(object sender, EventArgs e)
+        {
+            AssignAircraftGateForm f = new AssignAircraftGateForm();
+            f.ShowDialog();
+        }
+        private void mnuFlightStatus_Click(object sender, EventArgs e)
+        {
+            FlightStatusForm f = new FlightStatusForm();
+            f.ShowDialog();
+        }
+        private void mnuAssignCrew_Click(object sender, EventArgs e)
+        {
+            AssignCrewForm f = new AssignCrewForm();
+            f.ShowDialog();
+        }
+        // ---------- My duties (Member D) ----------
+        private void mnuMyDuties_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        // ---------- Baggage (Member D) ----------
+        private void mnuCheckInBaggage_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        private void mnuSendToCarousel_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        private void mnuCarouselStatus_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        // ---------- Parking (Member D) ----------
+        private void mnuParkingTickets_Click(object sender, EventArgs e)
+        {
+            NotReady("Member D");
+        }
+        // ---------- Flights (Member C) ----------
+        private void mnuSearchBook_Click(object sender, EventArgs e)
+        {
+            NotReady("Member C");
+        }
+        // ---------- My bookings (Member C) ----------
+        private void mnuMyBookings_Click(object sender, EventArgs e)
+        {
+            NotReady("Member C");
+        }
+
+        // ---------- My account (everyone) ----------
+        private void mnuChangePassword_Click(object sender, EventArgs e)
+        {
+            ChangePasswordForm changePasswordForm = new ChangePasswordForm();
+            changePasswordForm.ShowDialog();
+        }
+
+        private void mnuLogout_Click(object sender, EventArgs e)
+        {
+            this.Close();   // LoginForm shows again
+        }
+    }
+}
