@@ -19,8 +19,8 @@ If your SQL Server is not the default instance, change `Data Source` in `DBappli
 
 | Role | Username | Password |
 |---|---|---|
-| Admin (first admin) | maram.alashry | Admin@123 |
-| Admin | marawan.elsayed, felopateer.eskander, fatma.soror | Pass@123 |
+| Admin (first admin) | marawan.elsayed | Admin@123 |
+| Admin | maram.alashry, felopateer.eskander, fatma.soror | Pass@123 |
 | Flight operations manager | karim.mostafa | Pass@123 |
 | Ground staff | ahmed.ali | Pass@123 |
 

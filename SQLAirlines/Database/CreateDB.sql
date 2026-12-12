@@ -374,8 +374,8 @@ Values
 -- 22..26 = flight crew (no accounts). The admins are the team members: 1, 2, 27, 28
 Insert INTO Employee(FirstName,LastName,JobTitle,Department,Salary,HireDate)
 Values
-('Maram','Al-Ashry','System Administrator','IT',30000,'2024-01-01'),
 ('Marawan','Elsayed','System Administrator','IT',30000,'2024-01-01'),
+('Maram','Al-Ashry','System Administrator','IT',30000,'2024-01-01'),
 ('Karim','Mostafa','Flight Operations Manager','Flight Operations',32000,'2019-06-01'),
 ('Salma','Abdelaziz','Flight Operations Manager','Flight Operations',31000,'2020-02-10'),
 ('Omar','Fathy','Flight Operations Manager','Flight Operations',30000,'2021-09-01'),
@@ -403,12 +403,12 @@ Values
 ('Felopateer','Eskander','System Administrator','IT',30000,'2024-01-01'),
 ('Fatma','Soror','System Administrator','IT',30000,'2024-01-01');
 
--- First admin: maram.alashry / Admin@123  (change the password from the app)
+-- First admin: marawan.elsayed / Admin@123  (change the password from the app)
 -- The other team members' admin accounts and all other staff accounts: password Pass@123
 Insert INTO UserAccount(Username,PasswordHash,Role,EmployeeID)
 Values
-('maram.alashry',  CONVERT(varchar(64), HASHBYTES('SHA2_256','Admin@123'), 2),'Admin',1),
-('marawan.elsayed',CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',2),
+('marawan.elsayed',CONVERT(varchar(64), HASHBYTES('SHA2_256','Admin@123'), 2),'Admin',1),
+('maram.alashry',  CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',2),
 ('felopateer.eskander',CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',27),
 ('fatma.soror',    CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',28),
 ('karim.mostafa',  CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'FlightOpsManager',3),
