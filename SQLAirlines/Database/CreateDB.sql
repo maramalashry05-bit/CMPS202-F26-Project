@@ -371,11 +371,12 @@ Values
 (12,'Maintenance',8);
 
 -- EmployeeID 1 = first admin, 3..6 = flight ops managers, 7..21 = ground staff,
--- 22..26 = flight crew (no accounts). The admins are the team members: 1, 2, 27, 28
+-- 22..26 = flight crew (no accounts). EmployeeID 2 is IT support (no account).
+-- Only the first admin (Marawan) is made here; he creates the other admins from the app.
 Insert INTO Employee(FirstName,LastName,JobTitle,Department,Salary,HireDate)
 Values
 ('Marawan','Elsayed','System Administrator','IT',30000,'2024-01-01'),
-('Maram','Al-Ashry','System Administrator','IT',30000,'2024-01-01'),
+('Nour','Hassan','IT Support','IT',15000,'2023-03-15'),
 ('Karim','Mostafa','Flight Operations Manager','Flight Operations',32000,'2019-06-01'),
 ('Salma','Abdelaziz','Flight Operations Manager','Flight Operations',31000,'2020-02-10'),
 ('Omar','Fathy','Flight Operations Manager','Flight Operations',30000,'2021-09-01'),
@@ -399,18 +400,13 @@ Values
 ('Waleed','Shaker','First Officer','Flight Crew',45000,'2017-03-12'),
 ('Mariam','Ezzat','Cabin Crew','Flight Crew',18000,'2020-06-20'),
 ('Mina','Girgis','Cabin Crew','Flight Crew',18000,'2021-10-02'),
-('Reem','Khalil','Purser','Flight Crew',24000,'2016-01-15'),
-('Felopateer','Eskander','System Administrator','IT',30000,'2024-01-01'),
-('Fatma','Soror','System Administrator','IT',30000,'2024-01-01');
+('Reem','Khalil','Purser','Flight Crew',24000,'2016-01-15');
 
 -- First admin: marawan.elsayed / Admin@123  (change the password from the app)
--- The other team members' admin accounts and all other staff accounts: password Pass@123
+-- All other staff accounts: password Pass@123
 Insert INTO UserAccount(Username,PasswordHash,Role,EmployeeID)
 Values
 ('marawan.elsayed',CONVERT(varchar(64), HASHBYTES('SHA2_256','Admin@123'), 2),'Admin',1),
-('maram.alashry',  CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',2),
-('felopateer.eskander',CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',27),
-('fatma.soror',    CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'Admin',28),
 ('karim.mostafa',  CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'FlightOpsManager',3),
 ('salma.abdelaziz',CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'FlightOpsManager',4),
 ('omar.fathy',     CONVERT(varchar(64), HASHBYTES('SHA2_256','Pass@123'), 2),'FlightOpsManager',5),

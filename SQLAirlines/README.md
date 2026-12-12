@@ -20,9 +20,11 @@ If your SQL Server is not the default instance, change `Data Source` in `DBappli
 | Role | Username | Password |
 |---|---|---|
 | Admin (first admin) | marawan.elsayed | Admin@123 |
-| Admin | maram.alashry, felopateer.eskander, fatma.soror | Pass@123 |
 | Flight operations manager | karim.mostafa | Pass@123 |
 | Ground staff | ahmed.ali | Pass@123 |
+
+Only the first admin is in the script. Marawan logs in and creates the other admins
+(Maram, Felopateer, Fatma) from **Accounts > Create staff account**, role Admin.
 
 ## Who did what
 
