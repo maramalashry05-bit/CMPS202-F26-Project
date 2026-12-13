@@ -41,11 +41,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BookingForm.Designer.cs">
+      <DependentUpon>BookingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controller_Passenger.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyBookingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyBookingsForm.Designer.cs">
+      <DependentUpon>MyBookingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SearchFlightsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchFlightsForm.Designer.cs">
+      <DependentUpon>SearchFlightsForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SignUpForm.cs">
       <SubType>Form</SubType>
