@@ -47,6 +47,19 @@
     <Compile Include="BookingForm.Designer.cs">
       <DependentUpon>BookingForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CarouselStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CarouselStatusForm.Designer.cs">
+      <DependentUpon>CarouselStatusForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CheckInBaggageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CheckInBaggageForm.Designer.cs">
+      <DependentUpon>CheckInBaggageForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controller_Ground.cs" />
     <Compile Include="Controller_Passenger.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
@@ -60,11 +73,35 @@
     <Compile Include="MyBookingsForm.Designer.cs">
       <DependentUpon>MyBookingsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="MyDutiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyDutiesForm.Designer.cs">
+      <DependentUpon>MyDutiesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParkingTicketsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ParkingTicketsForm.Designer.cs">
+      <DependentUpon>ParkingTicketsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportsForm.Designer.cs">
+      <DependentUpon>ReportsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="SearchFlightsForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchFlightsForm.Designer.cs">
       <DependentUpon>SearchFlightsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SendToCarouselForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SendToCarouselForm.Designer.cs">
+      <DependentUpon>SendToCarouselForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SignUpForm.cs">
       <SubType>Form</SubType>

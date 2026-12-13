@@ -96,7 +96,8 @@ namespace DBapplication
         // ---------- Reports (Member D) ----------
         private void mnuOpenReports_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            ReportsForm f = new ReportsForm();
+            f.ShowDialog();
         }
         // ---------- Flights (Member B) ----------
         private void mnuAirlinesAircraft_Click(object sender, EventArgs e)
@@ -132,25 +133,30 @@ namespace DBapplication
         // ---------- My duties (Member D) ----------
         private void mnuMyDuties_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            MyDutiesForm f = new MyDutiesForm();
+            f.ShowDialog();
         }
         // ---------- Baggage (Member D) ----------
         private void mnuCheckInBaggage_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            CheckInBaggageForm f = new CheckInBaggageForm();
+            f.ShowDialog();
         }
         private void mnuSendToCarousel_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            SendToCarouselForm f = new SendToCarouselForm();
+            f.ShowDialog();
         }
         private void mnuCarouselStatus_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            CarouselStatusForm f = new CarouselStatusForm();
+            f.ShowDialog();
         }
         // ---------- Parking (Member D) ----------
         private void mnuParkingTickets_Click(object sender, EventArgs e)
         {
-            NotReady("Member D");
+            ParkingTicketsForm f = new ParkingTicketsForm();
+            f.ShowDialog();
         }
         // ---------- Flights (Member C) ----------
         private void mnuSearchBook_Click(object sender, EventArgs e)
